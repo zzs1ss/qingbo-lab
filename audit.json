@@ -1,0 +1,20 @@
+{
+  "before": {
+    "C1_to_U2_VCC_center_mm": 10.417,
+    "inner_signal_segments": 14,
+    "inner_routed_mm": 224.23,
+    "vias": 37
+  },
+  "after": {
+    "C1_to_U2_VCC_center_mm": 1.332,
+    "inner_signal_segments": 0,
+    "inner_routed_mm": 0,
+    "vias": 42
+  },
+  "components": 10,
+  "pads": 94,
+  "min_clearance_mil": 6.087,
+  "copper_conflicts": [],
+  "disconnected": {},
+  "check": "Geometric approximation, 8 mil plane clearance. No cached pours. Native DRC, re-pour, silk, stack and manufacturing checks pending."
+}

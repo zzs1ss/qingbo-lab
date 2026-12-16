@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" viewBox="0 0 960 338" role="img" aria-label="原深网和试验浅网侧剖面，展示浸深和透水方向">
+<rect width="960" height="338" fill="#0a2733"/><defs><pattern id="mesh" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0L13 13M13 0L0 13" stroke="#91ccc6" stroke-width="1"/></pattern><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#74dfd1"/></marker></defs>
+<rect y="126" width="960" height="212" fill="#103f50"/><path d="M0 125H960" stroke="#80d9f4" stroke-width="2"/>
+<path d="M480 20V315" stroke="#567d88" stroke-dasharray="4 6"/>
+<g fill="#fff" font-size="21"><text x="32" y="45">B　深网基线</text><text x="510" y="45">C　浅浸网盒</text></g>
+<g fill="#b7dfe3" font-size="16"><text x="32" y="78">网袋下垂，后端容易兜水</text><text x="510" y="78">限深、拉平网底，增大后段透水面积</text><text x="30" y="118">水线</text></g>
+<g fill="url(#mesh)" stroke="#a9dad7" stroke-width="3"><path d="M110 103L296 110Q415 118 381 236Q355 300 110 259Z"/><path d="M593 103L830 109L874 135L834 167L593 184Z"/></g>
+<path d="M110 103V259M593 103V184" stroke="#feb950" stroke-width="8"/>
+<g fill="#feb950"><circle cx="200" cy="125" r="12"/><circle cx="278" cy="125" r="12"/><circle cx="687" cy="125" r="12"/><circle cx="748" cy="125" r="12"/></g>
+<g stroke="#74dfd1" stroke-width="3" marker-end="url(#tip)"><path d="M26 175H95"/><path d="M26 220H95"/><path d="M510 155H579"/><path d="M510 222H901"/><path d="M765 149L912 149"/><path d="M690 154L748 203"/></g>
+<g fill="white" font-size="17"><text x="28" y="311">示例入水 60 mm</text><text x="510" y="311">先试 25 mm，按收集率调高或调低</text><text x="676" y="254">水从网底和后方排出</text></g></svg>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清波 | 四层转接板与收集网试验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.72 "Microsoft YaHei",sans-serif;color:#16363f;background:#f4f7f7}
+main,header div{max-width:1120px;margin:auto;padding:0 4%}header{background:#0a2733;color:white;padding:52px 0 36px;border-bottom:5px solid #2db89b}header p{color:#b8d3d5;margin:0}header small,b{color:#137965;font-weight:700}header small{color:#7ee3ca;letter-spacing:2px}h1{font-size:clamp(24px,4vw,42px);line-height:1.28;margin:16px 0}h2{font-size:26px;line-height:1.4;border-top:1px solid #bad0d0;margin:40px 0 15px;padding-top:25px}h3{margin-bottom:5px}a{color:#006b68;text-underline-offset:4px}nav{display:flex;gap:22px;flex-wrap:wrap;margin:22px 0}p{margin:8px 0 15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}figure{margin:0}figure img,svg{width:100%;height:auto;display:block}aside{background:#e4f1ed;border-left:4px solid #198c76;padding:15px 20px;margin:17px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:12px 10px;border-bottom:1px solid #d6e1e1;vertical-align:top}tr{break-inside:avoid}th{color:white;background:#154750}td small,figcaption,footer{display:block;color:#49666e;font-size:13px}td a{white-space:nowrap}td strong{display:block}.scroll{overflow:auto}#parts{min-width:760px}input,button,select{padding:6px;font:inherit;border:1px solid #8ab8b0;border-radius:4px;background:#fff;color:#11434c}input[type=number]{width:78px}input[type=checkbox]{accent-color:#137965;width:17px;height:17px}button{cursor:pointer}output{font-weight:bold;color:#116651}footer{padding:30px 0}.warning{color:#953c23}.control{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.panel{background:white;padding:18px}.caption{font-size:14px;color:#446067}.plot{background:#0a2733}ul,ol{padding-left:23px}li{margin-bottom:7px}summary{cursor:pointer} @media(max-width:760px){.grid{grid-template-columns:1fr}} @media print{body{background:white;font-size:11pt}header{padding:12px 0}#parts{min-width:auto}main,header div{padding:0}h2,h3{break-after:avoid}table{font-size:9pt}nav,button{display:none}.scroll{overflow:visible}section{break-before:page}td,th{padding:6px}figure,aside,.panel{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<header><div><small>清波　 /　工程评审　·　2026.12.17</small>
+<h1>四层转接板与浅水收集网</h1><p>第二板 GPIO4　·　沿用原 10 个器件　·　收集网准备做对照试验</p></div></header>
+<main>
+<nav><a href="#board">PCB 改动</a><a href="#buy">采购清单</a><a href="#drag">减阻原理</a><a href="#test">水池试验</a><a href="#talk">答辩演示</a></nav>
+<h2 id="board">01　保留四层，把内层留给电源和地</h2>
+<div class="grid"><figure><img src="Top.svg" alt="Rev C 顶层走线和焊盘示意"><figcaption>从顶面看，红橙为 5 V，黄为 3.3 V，青为 PWM。仅示走线、焊盘及部分丝印，未显示覆铜和完整封装。</figcaption></figure>
+<div><table><tr><th>来自工程的数据</th><th>原稿</th><th>Rev C</th></tr>
+<tr><td>器件 / 焊盘</td><td>10 / 94</td><td>10 / 94</td></tr>
+<tr><td>C1 电源端至 U2-14 中心距</td><td>10.42 mm</td><td>1.33 mm</td></tr>
+<tr><td>内层信号线段</td><td>14</td><td>0</td></tr>
+<tr><td>通孔过孔</td><td>37</td><td>42</td></tr></table>
+<p>板框约 59.82 × 49.78 mm，九个器件位置不变。C1 移到 U2 的 14 脚旁并旋转 180°，增加电源和地过孔。三条反向 PWM 网络改走外层，保留 L2 地、L3 5 V 覆铜。代价是增加五个过孔。只有测量才能确定电源波动是否下降。</p>
+<a href="Top.svg">顶层走线预览</a>　<a href="Bottom-Xray.svg">底层透视</a>　<a href="Before-L3.svg">原稿 L3</a>　<a href="pin-audit.csv">逐针核对</a></div></div>
+<aside><strong>当前是评审稿，先别投板。</strong> 已比对第二单飞针网表和安装位置。脚本按 8 mil 内层异网退让建模，线、焊盘及过孔间最小异网间距约 6.09 mil。原有覆铜缓存已去掉，需在立创重新铺铜、检查飞线和 DRC。使能端仍接 5 V，保留原有上电逻辑，未增加硬件急停。</aside>
+<p>建议答辩时展示两版同一测点的对照。若后续打样，用相同电源、线束和负载，在 U2-14 相对 U2-7 测供电波动，统计同样时长的 I²C 错误数及总请求数。拍摄相同量程的波形和日志，结果标明测试条件。没有实测前只讲布线改动。</p>
+<section><h2 id="buy">02　先改船体，侧测距单独验证</h2>
+<p>勾选需要的物料自动合计。标有“预算”的数字是建议采购上限，其他数字来自商家或指南的检索快照。区间款按上限计算，均未计运费、起订量和适配加工费。点开商品后复核规格与结算价。京东选型链接可能展示多个店铺。</p>
+<div class="control"><button id="first">只选首批</button><button id="sensor">首批 + 两个侧测距</button><button id="clear">清空</button><output id="total"></output><a href="BOM.csv">下载 19 项清单</a></div>
+<div class="scroll"><table id="parts"><thead><tr><th>选</th><th>部位 / 类别</th><th>建议规格与验收要求</th><th>数量</th><th>单价依据</th><th>链接</th></tr></thead><tbody>
+<tr><td><input type="checkbox" aria-label="闭孔 EVA 单面背胶条" data-s="先做" data-sum="1600"></td><td style="min-width:85px">船尖<small>先做</small></td><td><strong>闭孔 EVA 单面背胶条</strong>5 mm 厚，40 mm 宽，剪两段包覆尖端<small>铸固等，薄贴、不遮挡探头。装好复量探头到最前端距离，向前多 5 mm 就要重核 130 mm 补偿。</small></td><td style="white-space:nowrap">1 卷</td><td style="white-space:nowrap">¥16.00<small>预算</small></td><td><a href="https://www.jd.com/jiage/16722d51c01b15a79b49.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="EPDM D 形密封条" data-s="先做" data-sum="1280"></td><td style="min-width:85px">舱盖<small>先做</small></td><td><strong>EPDM D 形密封条</strong>米乐奇 9×6 mm，6 m 参考规格<small>先量闭合缝，压不紧或顶盖就换薄款。连续一圈，接头放高处，空舱纸巾测试。</small></td><td style="white-space:nowrap">1 卷</td><td style="white-space:nowrap">¥12.80<small>指南价</small></td><td><a href="https://dir.jd.com/guide/jd-geo-guide-mi-feng-tiao-v1" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="PG7 尼龙格兰头" data-s="选装" data-sum="100"></td><td style="min-width:85px">穿舱<small>选装</small></td><td><strong>PG7 尼龙格兰头</strong>仅匹配外径 3–6.5 mm 的圆线，核对螺纹和锁母<small>只用于已有适配孔或可更换盖板。扁平相机排线不能用此密封，尽量整段留在舱内。</small></td><td style="white-space:nowrap">2 个</td><td style="white-space:nowrap">¥0.50<small>区间上限</small></td><td><a href="https://www.chuangzaomi.com/product/42200.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="20×20 mm 扎带定位座" data-s="先做" data-sum="1200"></td><td style="min-width:85px">布线<small>先做</small></td><td><strong>20×20 mm 扎带定位座</strong>玛仕福，优先小包。大包可与同组分用<small>贴在干燥内壁，排线留松弛弯，动力线成对固定并远离罗盘。</small></td><td style="white-space:nowrap">1 包</td><td style="white-space:nowrap">¥12.00<small>预算</small></td><td><a href="https://item.jd.com/product/zA4dk4xjFAuoXQ4h0e9gcg.html" target="_blank" rel="noopener">京东商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="尼龙扎带" data-s="先做" data-sum="55"></td><td style="min-width:85px">布线<small>先做</small></td><td><strong>尼龙扎带</strong>小规格，约 100 mm，10 条装<small>固定线束，避免勒住 FPC。湿区用机械固定。</small></td><td style="white-space:nowrap">1 包</td><td style="white-space:nowrap">¥0.55<small>区间上限</small></td><td><a href="https://www.chuangzaomi.com/product/37462.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="2 mm 亚克力板" data-s="先做" data-sum="1200"></td><td style="min-width:85px">相机<small>先做</small></td><td><strong>2 mm 亚克力板</strong>小片或边角料，做底板与两片耳板<small>按现有 OV5647 孔距开槽，镜头位于中线。舱外另需防溅，排线不承力。</small></td><td style="white-space:nowrap">1 片</td><td style="white-space:nowrap">¥12.00<small>预算</small></td><td><a href="https://www.jd.com/hprm/9855b747dcc4e64db27c.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="M3 穿轴锁紧件" data-s="先做" data-sum="800"></td><td style="min-width:85px">相机<small>先做</small></td><td><strong>M3 穿轴锁紧件</strong>两套螺栓、垫片、防松螺母，轴孔自行匹配<small>耳板夹紧调俯仰，刻 0、5、10、15°。先测 15 cm 黑框 ID0，全靠手调。</small></td><td style="white-space:nowrap">1 套</td><td style="white-space:nowrap">¥8.00<small>预算</small></td><td><a href="https://www.jd.com/xinghao/9855002b72babf9064d4.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="FPV 云台空架 QSX-921" data-s="替代" data-sum="840"></td><td style="min-width:85px">相机<small>替代</small></td><td><strong>FPV 云台空架 QSX-921</strong>商品不含舵机，需自制转轴及转接片<small>替代自制耳板。先核孔距和排线弯折，不保证直装，不需采购舵机。</small></td><td style="white-space:nowrap">1 套</td><td style="white-space:nowrap">¥8.40<small>页面价</small></td><td><a href="https://www.chuangzaomi.com/product/89478.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="GY-56L1 测距模块" data-s="外接试验" data-sum="5980"></td><td style="min-width:85px">侧测距<small>外接试验</small></td><td><strong>GY-56L1 测距模块</strong>CZM1639，VL53L1X 方案，左右各一<small>建议先买一块测绿色池壁、边缘、日光和溅水。确认这款板的 I²C 地址及协议、供电和逻辑电平。不能当裸芯片直接套驱动。</small></td><td style="white-space:nowrap">2 块</td><td style="white-space:nowrap">¥29.90<small>页面价</small></td><td><a href="https://www.chuangzaomi.com/product/94722.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="TCA9548A 外置分线板" data-s="选装" data-sum="5600"></td><td style="min-width:85px">侧测距<small>选装</small></td><td><strong>TCA9548A 外置分线板</strong>CZM2429，仅同地址且不能改址时考虑<small>独立外接，不焊入 Rev C。先核对接口、上拉、电平和地址，两个同址模块每次只通一路，需另写驱动。</small></td><td style="white-space:nowrap">1 块</td><td style="white-space:nowrap">¥56.00<small>页面价</small></td><td><a href="https://www.chuangzaomi.com/product/96558.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="无结尼龙网片" data-s="先做" data-sum="2000"></td><td style="min-width:85px">收集网<small>先做</small></td><td><strong>无结尼龙网片</strong>小样，孔边约 5–8 mm，按最小垃圾选<small>问卖家要零裁，拒绝整卷大网。保留原网对照；孔径不足以截留就缩孔。</small></td><td style="white-space:nowrap">1 片</td><td style="white-space:nowrap">¥20.00<small>预算</small></td><td><a href="https://www.jd.com/jiage/1247352aa6d7faf372c39.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="ABS 角条" data-s="先做" data-sum="460"></td><td style="min-width:85px">网框<small>先做</small></td><td><strong>ABS 角条</strong>4×4 mm，约 250 mm 长<small>样框可裁，保留中央泄水路径及桨区净空。载荷大时改用较硬的框。</small></td><td style="white-space:nowrap">4 根</td><td style="white-space:nowrap">¥1.15<small>区间上限</small></td><td><a href="https://www.chuangzaomi.com/product/56625.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="EPE 闭孔实心棒" data-s="先做" data-sum="1200"></td><td style="min-width:85px">浮托<small>先做</small></td><td><strong>EPE 闭孔实心棒</strong>试选直径 25–35 mm，1 m 裁两侧浮托<small>看实际浮力和配平。先做浅网，拖船承载量另按排水体积核算。</small></td><td style="white-space:nowrap">1 根</td><td style="white-space:nowrap">¥12.00<small>预算</small></td><td><a href="https://www.jd.com/jiage/985524ae8e6566189a3d.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="小型 D 形弹簧扣" data-s="选装" data-sum="120"></td><td style="min-width:85px">快拆<small>选装</small></td><td><strong>小型 D 形弹簧扣</strong>5 号铝合金挂扣，限轻载模型<small>仅水面以上辅助防丢，不能作为载人承重件。实际牵引采用双臂和横销。</small></td><td style="white-space:nowrap">2 个</td><td style="white-space:nowrap">¥0.60<small>页面价</small></td><td><a href="https://www.chuangzaomi.com/product/52050.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="M4 手拧蝶形螺栓" data-s="选装" data-sum="800"></td><td style="min-width:85px">快拆<small>选装</small></td><td><strong>M4 手拧蝶形螺栓</strong>304，按两侧耳片厚度配长度<small>作左右两个可拆枢轴，配防松件。远离罗盘，装完检查航向偏置。</small></td><td style="white-space:nowrap">2 件</td><td style="white-space:nowrap">¥4.00<small>预算</small></td><td><a href="https://www.chuangzaomi.com/product/79434.html" target="_blank" rel="noopener">商城商品 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="M4 垫片及锁紧螺母" data-s="选装" data-sum="600"></td><td style="min-width:85px">快拆<small>选装</small></td><td><strong>M4 垫片及锁紧螺母</strong>两套，核螺距及防松方式<small>套筒承压，铰点能动且不会压坏塑料。用原孔或外夹具，勿穿透浮筒。</small></td><td style="white-space:nowrap">1 包</td><td style="white-space:nowrap">¥6.00<small>预算</small></td><td><a href="https://www.jd.com/jiage/1318f8ec6cb477c48501.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="EPE 浮体板" data-s="选装" data-sum="2200"></td><td style="min-width:85px">拖船<small>选装</small></td><td><strong>EPE 浮体板</strong>按负载裁成两条平行浮筒<small>先做泡棉空壳和短臂样机。用两块 20×5×4 cm 作为浮力估算例，不保证小池可转。</small></td><td style="white-space:nowrap">1 片</td><td style="white-space:nowrap">¥22.00<small>预算</small></td><td><a href="https://www.jd.com/jiage/12473e2f9a1b27538c95e.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="双牵引臂及横撑材料" data-s="选装" data-sum="1200"></td><td style="min-width:85px">拖船<small>选装</small></td><td><strong>双牵引臂及横撑材料</strong>2 mm 板材，短臂先按纸板样裁切<small>双耳铰接并限制侧摆，低速拖行测扫尾。先台架检查倒车与桨区间隙。</small></td><td style="white-space:nowrap">1 片</td><td style="white-space:nowrap">¥12.00<small>预算</small></td><td><a href="https://www.jd.com/hprm/9855b747dcc4e64db27c.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+<tr><td><input type="checkbox" aria-label="低量程测力计" data-s="测量" data-sum="3500"></td><td style="min-width:85px">阻力<small>测量</small></td><td><strong>低量程测力计</strong>建议先借 0–1 N，分度 0.01 N 或更细<small>核实分度，不接受仅有 5 N 粗刻度的替代。若差异小于可分辨范围就不报减阻率。</small></td><td style="white-space:nowrap">1 支</td><td style="white-space:nowrap">¥35.00<small>预算</small></td><td><a href="https://www.jd.com/brand/9855e655f526db0f4253.html" target="_blank" rel="noopener">京东选型 ↗</a></td></tr>
+</tbody></table></div>
+<h3>接入顺序</h3><p>首次试航只装缓冲和必要的防水件，再装网，最后才试拖船。不要同时改变五个变量。先断开动力，用空舱吸水纸检查盖缝和线孔。电子仓外走线先向下绕做滴水弯，舱内固定主板，线束避开罗盘和相机排线。</p>
+<p>单只测距先用临时线束在 5、10、20、35 cm 处各取 30 帧，记录有效率和中位误差。左右镜头朝侧壁、平行水面，避开浮筒和护条。两只同时使用前确认地址管理和供电电平。Rev C 没有新增侧测距插座，现有航行固件也未接入它们。</p></section><section><h2 id="drag">03　用同一个框架切换深网和浅网</h2>
+<p>先做双浮筒之间的短网盒。按实测净宽裁网框，每侧从留 10 mm 间隙试起。收集入口朝前，浮托只在两侧，正面保留通道。底边有三档高度，换档时保持网口宽度和配重不变。网袋向后缓慢收拢，后段留出泄水面积，尾端加细绳限位，不能卷入推进器。</p>
+<figure class="plot"><svg viewBox="0 0 960 338" role="img" aria-label="原深网和试验浅网侧剖面，展示浸深和透水方向">
+<defs><pattern id="mesh" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0L13 13M13 0L0 13" stroke="#91ccc6" stroke-width="1"/></pattern><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#74dfd1"/></marker></defs>
+<rect y="126" width="960" height="212" fill="#103f50"/><path d="M0 125H960" stroke="#80d9f4" stroke-width="2"/>
+<path d="M480 20V315" stroke="#567d88" stroke-dasharray="4 6"/>
+<g fill="#fff" font-size="21"><text x="32" y="45">B　深网基线</text><text x="510" y="45">C　浅浸网盒</text></g>
+<g fill="#b7dfe3" font-size="16"><text x="32" y="78">网袋下垂，后端容易兜水</text><text x="510" y="78">限深、拉平网底，增大后段透水面积</text><text x="30" y="118">水线</text></g>
+<g fill="url(#mesh)" stroke="#a9dad7" stroke-width="3"><path d="M110 103L296 110Q415 118 381 236Q355 300 110 259Z"/><path d="M593 103L830 109L874 135L834 167L593 184Z"/></g>
+<path d="M110 103V259M593 103V184" stroke="#feb950" stroke-width="8"/>
+<g fill="#feb950"><circle cx="200" cy="125" r="12"/><circle cx="278" cy="125" r="12"/><circle cx="687" cy="125" r="12"/><circle cx="748" cy="125" r="12"/></g>
+<g stroke="#74dfd1" stroke-width="3" marker-end="url(#tip)"><path d="M26 175H95"/><path d="M26 220H95"/><path d="M510 155H579"/><path d="M510 222H901"/><path d="M765 149L912 149"/><path d="M690 154L748 203"/></g>
+<g fill="white" font-size="17"><text x="28" y="311">示例入水 60 mm</text><text x="510" y="311">先试 25 mm，按收集率调高或调低</text><text x="676" y="254">水从网底和后方排出</text></g></svg></figure>
+<p class="caption">侧面概念图，箭头是相对来流，橙色圆点是漂浮样品。图示尺寸用于制作首件，未做流场仿真。</p>
+<div class="grid"><div><h3>先算影响方向，再测拉力</h3>
+<p>筛选模型 F ≈ ½ρ C<sub>D</sub> A v²，淡水密度暂取 1000 kg/m³。A 采用网口宽 × 浸深的包络面积，孔隙、网线、角度和变形归入有效阻力系数。v 来自视频标尺，电机指令 30 不能换成 0.30 m/s。</p>
+<p>正方形网孔的理想开孔率约为 [孔净宽 ÷（孔净宽 + 线径）]²。尽量用细线无结网，提高水流通道。网孔要小于最小目标的可穿过尺寸。垃圾堵塞和网袋鼓起都可能改变阻力系数。</p></div>
+<div class="panel"><b>相同网宽和阻力系数下的估算</b><p>变动参数观察趋势。结果只针对网口模型。</p>
+<div class="control"><label>原浸深 mm <input type="number" id="ha" min="1" max="200" value="60"></label><label>新浸深 mm <input id="hb" type="number" min="1" max="200" value="25"></label>
+<label>原速 m/s <input id="va" type="number" min="0.01" max="2" step=".01" value="0.20"></label><label>新速 m/s <input id="vb" type="number" min="0.01" max="2" step=".01" value="0.20"></label></div>
+<p><output id="ratio"></output></p><div style="background:#e5f1ee;height:12px"><div id="bar" style="height:100%;background:#15826f"></div></div>
+<p class="caption">比较值 = 新浸深 / 原浸深 ×（新速 / 原速）²。换网、改变网角、堵网时需重新测量。不能外推为整船节能率。</p></div></div>
+<h3>拖船先做可拆样机</h3>
+<p>用两条浮体、前后横撑和可提网盒，左右等长牵引臂接到水线以上的耳板，横销加防松件和二次系绳。保留俯仰自由度，限制侧摆。先用纸板比划 90° 转弯和倒车扫尾，确保牵引臂、网和系绳全程远离螺旋桨。70 cm 窄池若转不开，就用船内网盒跑圈，拖船只作直线试验。</p>
+<p>若两条浮体均为 20 × 5 × 4 cm 的长方体，浸入一半时共排水约 400 cm³，只能平衡约 400 g 总质量。扣除浮体、连接件、湿网与框架自重再留余量。实际称重，做静态偏载和转弯试验，再确定允许装载量。</p></section>
+<section><h2 id="test">04　怎样量出收集网增加了多少阻力</h2>
+<ol><li>在岸上断开推进动力。用水平牵引线、居中的牵引点与测力计，牵引同一条船。先校零并用已知质量校核量程。相机同时拍拉力表和标尺，避免牵引线接触池壁。</li>
+<li>先做 A 空框、B 原网、C 浅网。保持总质量与配平相同，网口宽度、航线和水深相同。第一轮只改网深，第二轮再换网孔或网角。用同一批样品做 D 浅网带载、E 原网带载。A、B、C 轮换顺序，D、E 交替。每组至少 3 次，等水面平静后再开始。</li>
+<li>先试 0.15 或 0.20 m/s。用 150 cm 长边的中段计时，例如 0.50 m ÷ 2.50 s = 0.20 m/s。前后各留足起停距离，核对船长。如测段内没有匀速区，改拖单独网框或用更长水道。速度偏差超过目标 ±5%、碰壁、拖底、松绳或没有稳定读数时作废重测。</li>
+<li>每趟截取匀速段平均拉力，再算组均值与极差。A 用来扣除船体和空框阻力。小读数须增加仪表分辨率。重复波动与差值接近时，结论写“暂未分辨”。带载直接对比 D 与 E。仅靠航时或 PWM 无法得到牛顿值。</li>
+<li>另外做收集试验，每轮用相同的 10 件可回收漂浮样品，保持投放位置和航速。统计通过后仍留在网中的件数，同时记逃逸、漏捞和转弯扫宽。建议以留存率不降、无缠桨和转弯通过为前提选低阻方案。试后清点回收。</li></ol>
+<a href="trials.csv">下载 5 组 × 3 趟空白记录表</a>
+<div class="panel"><h3>现场计算　·　空载网具</h3><p>填写各组平均拉力，单位 N。先确认速度和重复性满足要求。仅本页计算，原始数据请另存。</p><div class="control"><label>A 空框 <input type="number" id="fa" min="0" step="any"></label><label>B 原网 <input type="number" id="fb" min="0" step="any"></label><label>C 浅网 <input type="number" id="fc" min="0" step="any"></label></div><p><output id="result"></output></p>
+<p class="caption">网具增量降幅 = (B − C) / (B − A)。整船拖力降幅 = (B − C) / B。保留原值和测量误差。</p></div>
+<h3>把实测数据画成答辩图</h3>
+<p>输入每组 3 趟匀速段的平均拉力，单位 N。同一张图只放同速、同配平的有效试次。填完 9 格后自动填入上方计算器，D 与 E 成对选填。导出 SVG 可以直接插入 PowerPoint。</p>
+<div class="scroll"><table id="forces"><thead><tr><th>工况</th><th>第 1 趟</th><th>第 2 趟</th><th>第 3 趟</th><th>均值</th></tr></thead><tbody></tbody></table></div>
+<p class="control"><label>目标速度 m/s <input type="number" step="any" min="0.001" id="targetSpeed"></label><label>测力计分度 N <input type="number" step="any" min="0.0001" id="stepForce"></label><button id="export" disabled>导出实测图</button></p>
+<p id="message" class="caption">请先填写 A、B、C 每组数据、速度和分度。这里只处理已筛选的同速试次。</p><div id="chart"></div><p class="caption">输入值只在当前页面保留。图上显示每趟原始值和各组均值。测量精度、重复性与留存率需分别报告。</p>
+<script>
+(()=>{
+const root=document.querySelector('#forces tbody'),chart=document.querySelector('#chart'),button=document.querySelector('#export'),msg=document.querySelector('#message');
+const names=['A　空框','B　原网','C　浅网','D　浅网带载','E　原网带载'];
+const inputs=names.map(name=>{
+ const tr=root.insertRow();tr.insertCell().textContent=name;
+ const trip=[1,2,3].map(i=>{let t=document.createElement('input');t.type='number';t.min='0';t.max='100';t.step='any';t.setAttribute('aria-label',name+'第'+i+'趟平均拉力');tr.insertCell().append(t);return t});
+ return {trip,mean:tr.insertCell()};
+});
+let populated=false;
+function renderForces(){
+ const data=inputs.map(({trip,mean})=>{
+  const values=trip.map(t=>t.validity.valid?t.valueAsNumber:NaN);
+  const avg=values.reduce((s,v)=>s+v,0)/3;
+  mean.textContent=Number.isFinite(avg)?avg.toFixed(3):'—';
+  return {values,avg};
+ });
+ const count=inputs.slice(3).some(r=>r.trip.some(t=>t.value!==''))?5:3;
+ const series=data.slice(0,count);
+ const valid=series.every(r=>Number.isFinite(r.avg));
+ const speed=document.getElementById('targetSpeed').valueAsNumber,delta=document.getElementById('stepForce').valueAsNumber;
+ const ready=valid&&speed>0&&delta>0;
+ chart.replaceChildren();button.disabled=true;
+ if(valid||populated){
+  ['fa','fb','fc'].forEach((id,i)=>{let field=document.getElementById(id);field.value=valid?data[i].avg:'';field.readOnly=valid});
+  populated=valid;
+ }
+ if(!ready){msg.textContent='请补齐各组的 3 趟拉力、目标速度和仪表分度。带载两组需同时填写。';return}
+ const max=Math.max(delta,...series.flatMap(r=>r.values));
+ const B=data[1],C=data[2],A=data[0];
+ const spread=r=>Math.max(...r.values)-Math.min(...r.values);
+ const uncertain=Math.abs(B.avg-C.avg)<=Math.max(delta,spread(B),spread(C))|| B.avg-A.avg<=Math.max(delta,spread(A),spread(B))||C.avg<A.avg;
+ const note=uncertain?'差值与测量波动接近或基准异常，暂不报告减阻率。':'图中为三趟均值和各次读数，另需比较收集留存率。';
+ msg.textContent=note;
+ const y=i=>143+i*80;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Microsoft YaHei, sans-serif" fill="#0c3541"><rect width="1200" height="640" fill="#f4faf9"/><text x="54" y="62" font-size="36" font-weight="700">同速牵引试验 · 整船平均拉力（N）</text><text x="54" y="99" font-size="21">目标速度 '+speed+' m/s　｜　仪表分度 '+delta+' N　｜　每组 3 趟　｜　圆点为各趟读数</text>';
+ series.forEach((r,i)=>{
+  const w=v=>700*v/max;
+  svg+='<text x="54" y="'+(y(i)+11)+'" font-size="24">'+names[i]+'</text><rect x="260" y="'+(y(i)-12)+'" width="'+w(r.avg)+'" height="30" fill="'+([2,3].includes(i)?'#259980':'#85a9b4')+'"/>';
+  r.values.forEach((v,k)=>svg+='<circle cx="'+(260+w(v))+'" cy="'+(y(i)-9+12*k)+'" r="5" fill="#102f43" stroke="white"/>');
+  svg+='<text x="1000" y="'+(y(i)+10)+'" font-size="26">'+r.avg.toFixed(3)+'</text>';
+ });
+ svg+='<path d="M260 119V506" stroke="#365c6b" stroke-width="2"/><text x="54" y="563" font-size="22">'+note+'</text><text x="54" y="605" font-size="19">A 为空框基线。B 与 C 比空载，D 与 E 比相同载荷。拉力不能直接换算成续航。</text></svg>';
+ chart.innerHTML=svg;button.disabled=false;
+}
+document.querySelectorAll('#forces input,#stepForce,#targetSpeed').forEach(t=>t.addEventListener('input',renderForces));
+button.onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([chart.innerHTML],{type:'image/svg+xml;charset=utf-8'}));a.download='Qingbo-force.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+})();
+</script>
+<h2 id="talk">05　答辩时怎样讲清这个改进</h2>
+<p><a href="net-concept.svg" download>下载 PPT 用的收集网侧剖图</a>　图中数值是试制建议。</p>
+<table><tr><th>画面</th><th>实物或 PPT 内容</th><th>可以怎样讲</th></tr>
+<tr><td>1　观察</td><td>侧拍水线和下垂网袋，镜头中放毫米尺。</td><td>我们先确认网袋随水流变形的程度，再测它给整船增加的拖力。</td></tr>
+<tr><td>2　改进</td><td>同一个框架挂两张不同颜色的网深标牌，现场拔销换档。旁边放开孔率示意。</td><td>漂浮物主要集中在表层。网口宽度保持不变，先减少入水深度，再比较漏捞。</td></tr>
+<tr><td>3　验证</td><td>同速视频并排。横轴为 A/B/C，纵轴为拉力 N。每趟一个点，另标均值，D/E 单独比较。</td><td>空框扣除了船体本身的阻力。三组用了相同的速度区间，带载还要单独验证。</td></tr>
+<tr><td>4　取舍</td><td>同屏展示拉力、留存率、转弯扫宽。插入俯拍视频和 SD 指令记录。</td><td>只有留存率和机动性也达到要求，才采用浅网。视频量实际运动，SD 解释控制动作。</td></tr></table>
+<aside>现阶段答辩可展示结构、计算假设与测试方法。减阻率、续航、I²C 稳定性等结论待实测后再填。没有电流和电压记录时只报告拖力与航时。</aside></section>
+<footer>公开评审版 · 计算在本机完成，输入不会同步给其他访客。下载结果后请自行保存。<br>技术依据　<a href="https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf">TI 缓冲器去耦建议</a>　<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192206">网片水槽实验</a>　<a href="https://www.mdpi.com/2073-4441/12/8/2238">网片附着物与阻力</a>　<a href="https://www.st.com/en/imaging-and-photonics-solutions/vl53l1x.html">ST 测距芯片</a>　<a href="audit.json">PCB 审计数据</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),checks=[...document.querySelectorAll('#parts input')];
+function update(){
+ el('total').textContent='已选 '+checks.filter(x=>x.checked).length+' 项　¥'+(checks.reduce((s,x)=>s+(x.checked?+x.dataset.sum:0),0)/100).toFixed(2);
+ const [a,b,c,d]=['ha','hb','va','vb'].map(k=>el(k).validity.valid?el(k).valueAsNumber:NaN);
+ const ratio=b/a*(d/c)**2;
+ el('ratio').textContent=Number.isFinite(ratio)?'新网口模型阻力约为原来的 '+(ratio*100).toFixed(1)+'%':'请输入有效的正数';
+ el('bar').style.width=(Number.isFinite(ratio)?Math.min(100,ratio*100):0)+'%';
+ const [A,B,C]=['fa','fb','fc'].map(k=>el(k).valueAsNumber);
+ el('result').textContent=![A,B,C].every(Number.isFinite)?'等待三组实测值':A<0||B<=A||C<A?'请复核测量，空框基准或净拉力异常':'原网增加 '+(B-A).toFixed(3)+' N，浅网增加 '+(C-A).toFixed(3)+' N。网具增量降幅 '+(100*(B-C)/(B-A)).toFixed(1)+'%，整船拖力降幅 '+(100*(B-C)/B).toFixed(1)+'%。负值表示阻力增加。';
+}
+function selectGroups(...groups){checks.forEach(x=>x.checked=groups.includes(x.dataset.s));update()}
+el('first').onclick=()=>selectGroups('先做');el('sensor').onclick=()=>selectGroups('先做','外接试验');el('clear').onclick=()=>selectGroups();document.addEventListener('input',update);selectGroups('先做');
+</script></html>
